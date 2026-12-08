@@ -1,0 +1,1364 @@
+--- Open Source and This is a Test version 
+--- Made By Scripterblabla 
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Stats = game:GetService("Stats")
+
+local LocalPlayer = Players.LocalPlayer
+if not LocalPlayer then
+	return
+end
+
+local Env = (getgenv and getgenv()) or _G
+if Env.TRCService and Env.TRCService.Destroy then
+	pcall(Env.TRCService.Destroy)
+end
+
+local Can = { compile = type(loadstring) == "function" }
+
+local Logo = {
+	Dir = "TRCService",
+	File = "TRCService/logo.png",
+}
+
+local LogoData = table.concat({
+	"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",
+})
+
+local LogoSlots = {}
+local LogoAsset = nil
+
+local function RegisterLogo(img, fallback)
+	if LogoAsset then
+		img.Image = LogoAsset
+		img.Visible = true
+		fallback.Visible = false
+	else
+		table.insert(LogoSlots, { img = img, fallback = fallback })
+	end
+end
+
+local function ApplyLogo(asset)
+	LogoAsset = asset
+	for _, slot in ipairs(LogoSlots) do
+		if slot.img.Parent then
+			slot.img.Image = asset
+			slot.img.Visible = true
+			slot.fallback.Visible = false
+		end
+	end
+	table.clear(LogoSlots)
+end
+
+local B64Chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+
+local function DecodeB64(data)
+	local lookup = {}
+	for i = 1, #B64Chars do
+		lookup[B64Chars:byte(i)] = i - 1
+	end
+	local out, n = {}, 0
+	local buffer, bits = 0, 0
+	for i = 1, #data do
+		local v = lookup[data:byte(i)]
+		if v then
+			buffer = buffer * 64 + v
+			bits += 6
+			if bits >= 8 then
+				bits -= 8
+				local div = 2 ^ bits
+				local byte = math.floor(buffer / div)
+				buffer = buffer - byte * div
+				n += 1
+				out[n] = string.char(byte)
+			end
+		end
+	end
+	return table.concat(out)
+end
+
+local function LoadLogo()
+	if type(writefile) ~= "function" or type(isfile) ~= "function" then
+		return nil, "writefile / isfile not available"
+	end
+	local assetFn = getcustomasset or getsynasset
+	if type(assetFn) ~= "function" then
+		return nil, "getcustomasset not available"
+	end
+
+	local bytes = DecodeB64(LogoData)
+	if #bytes < 512 then
+		return nil, "logo data invalid"
+	end
+
+	if type(makefolder) == "function" and type(isfolder) == "function" then
+		pcall(function()
+			if not isfolder(Logo.Dir) then
+				makefolder(Logo.Dir)
+			end
+		end)
+	end
+
+	local cached = false
+	local okFile, exists = pcall(isfile, Logo.File)
+	if okFile and exists and type(readfile) == "function" then
+		local okRead, current = pcall(readfile, Logo.File)
+		cached = okRead and type(current) == "string" and #current == #bytes
+	end
+
+	if not cached then
+		local okWrite = pcall(writefile, Logo.File, bytes)
+		if not okWrite then
+			return nil, "writefile failed"
+		end
+	end
+
+	local okAsset, asset = pcall(assetFn, Logo.File)
+	if not okAsset or type(asset) ~= "string" or asset == "" then
+		return nil, "getcustomasset failed"
+	end
+	return asset, cached and "Larping TRC" or "Workspace cache setup"
+end
+
+local C = {
+	bg = Color3.fromRGB(6, 6, 8),
+	top = Color3.fromRGB(22, 22, 25),
+	row = Color3.fromRGB(14, 14, 16),
+	well = Color3.fromRGB(0, 0, 0),
+	line = Color3.fromRGB(64, 64, 70),
+	text = Color3.fromRGB(242, 244, 246),
+	dim = Color3.fromRGB(172, 174, 182),
+	accent = Color3.fromRGB(214, 218, 226),
+	on = Color3.fromRGB(88, 214, 156),
+	bad = Color3.fromRGB(255, 112, 122),
+	amber = Color3.fromRGB(255, 196, 92),
+	tag = Color3.fromRGB(226, 228, 232),
+	white = Color3.new(1, 1, 1),
+	glassHi = Color3.fromRGB(48, 48, 54),
+	glassLo = Color3.fromRGB(2, 2, 3),
+	frost = Color3.fromRGB(214, 216, 222),
+}
+
+local function New(class, props, parent)
+	local obj = Instance.new(class)
+	for key, value in pairs(props) do
+		obj[key] = value
+	end
+	if parent then
+		obj.Parent = parent
+	end
+	return obj
+end
+
+local function Round(obj, radius)
+	return New("UICorner", { CornerRadius = UDim.new(0, radius) }, obj)
+end
+
+local function Outline(obj, color, thickness, transparency)
+	return New("UIStroke", {
+		Color = color or C.white, Thickness = thickness or 1,
+		Transparency = transparency or (color and 0 or 0.78),
+		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+	}, obj)
+end
+
+local LEFT = Enum.TextXAlignment.Left
+local RIGHT = Enum.TextXAlignment.Right
+
+local function Integrate(value, velocity, target, stiffness, damping, dt)
+	local steps = math.clamp(math.ceil(dt * 240), 1, 8)
+	local h = dt / steps
+	for _ = 1, steps do
+		velocity += ((target - value) * stiffness - velocity * damping) * h
+		value += velocity * h
+	end
+	return value, velocity
+end
+
+local Springs = {}
+
+local function Spring(initial, stiffness, ratio, apply, owner)
+	local s = {
+		Value = initial,
+		Target = initial,
+		Vel = 0,
+		K = stiffness or 140,
+		R = ratio or 0.55,
+		Apply = apply,
+		Owner = owner,
+	}
+	table.insert(Springs, s)
+	if apply then
+		apply(initial)
+	end
+	return s
+end
+
+local function StepSprings(dt)
+	for i = #Springs, 1, -1 do
+		local s = Springs[i]
+		if s.Owner and not s.Owner.Parent then
+			table.remove(Springs, i)
+		elseif math.abs(s.Target - s.Value) > 1e-4 or math.abs(s.Vel) > 1e-4 then
+			s.Value, s.Vel = Integrate(s.Value, s.Vel, s.Target, s.K, 2 * s.R * math.sqrt(s.K), dt)
+			if s.Apply then
+				s.Apply(s.Value)
+			end
+		elseif s.Value ~= s.Target then
+			s.Value = s.Target
+			s.Vel = 0
+			if s.Apply then
+				s.Apply(s.Value)
+			end
+		end
+	end
+end
+
+local function Interact(obj, hoverScale, pressScale, hoverTint, pressTint)
+	local scaler = obj:FindFirstChildOfClass("UIScale")
+	if not scaler then
+		scaler = Instance.new("UIScale")
+		scaler.Parent = obj
+	end
+	local base = obj.BackgroundColor3
+	local baseT = obj.BackgroundTransparency
+	local hover, press = false, false
+
+	local sSpring = Spring(1, 150, 0.4, function(v)
+		scaler.Scale = math.max(v, 0.02)
+	end, obj)
+	local tSpring = Spring(0, 180, 0.85, function(v)
+		obj.BackgroundColor3 = base:Lerp(C.white, math.clamp(v, 0, 1))
+		if baseT > 0 and baseT < 1 then
+			obj.BackgroundTransparency = math.max(baseT - math.clamp(v, 0, 1) * 0.2, 0)
+		end
+	end, obj)
+
+	local function refresh()
+		sSpring.Target = press and pressScale or (hover and hoverScale or 1)
+		tSpring.Target = press and pressTint or (hover and hoverTint or 0)
+	end
+
+	obj.MouseEnter:Connect(function()
+		hover = true
+		refresh()
+	end)
+	obj.MouseLeave:Connect(function()
+		hover = false
+		press = false
+		refresh()
+	end)
+	obj.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			press = true
+			refresh()
+		end
+	end)
+	obj.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			if press then
+				sSpring.Vel += 1.1
+			end
+			press = false
+			refresh()
+		end
+	end)
+end
+
+local PBase = {
+	Reach = { 0.44, 0.69 }, Rise = { -0.12, 0.25 }, Lateral = { -0.25, 0.25 }, Depth = { -0.08, 0.19 },
+	Yaw = { -36, 36 }, Pitch = { -13.2, 13.2 }, Roll = { -15.6, 15.6 }, Scale = { 0.84, 1 },
+	Stiffness = { 59.4, 91.8 }, Ratio = { 0.5, 0.67 }, Fade = { 80, 150 },
+}
+local PLib = {
+	Clean = { Dir = Vector3.new(0, -1, 0.2), Reach = { 0.16, 0.16 }, Rise = { 0, 0 }, Lateral = { 0, 0 }, Depth = { 0, 0 },
+		Yaw = { 0, 0 }, Pitch = { -20, -20 }, Roll = { 0, 0 }, Scale = { 0.9, 0.9 },
+		Stiffness = { 90, 90 }, Ratio = { 0.8, 0.8 }, Fade = { 110, 110 } },
+	Spin = { Reach = { 0.52, 0.77 }, Yaw = { -172, 172 }, Roll = { -31.2, 31.2 }, Scale = { 0.7, 0.92 }, Stiffness = { 45.9, 78.3 }, Ratio = { 0.48, 0.64 } },
+	Slide = { Reach = { 0.41, 0.61 }, Yaw = { -23.2, 23.2 }, Pitch = { -7.2, 7.2 }, Stiffness = { 78.3, 116.1 }, Ratio = { 0.53, 0.68 } },
+	Flip = { Reach = { 0.22, 0.41 }, Pitch = { -81, 81 }, Yaw = { -18.4, 18.4 }, Scale = { 0.78, 0.96 }, Stiffness = { 54, 89.1 }, Ratio = { 0.45, 0.61 } },
+	Swing = { Reach = { 0.47, 0.69 }, Yaw = { -64, 64 }, Roll = { -12, 12 }, Stiffness = { 40.5, 70.2 }, Ratio = { 0.48, 0.64 } },
+	Rise = { Reach = { 0.28, 0.5 }, Rise = { -0.9, -0.54 }, Pitch = { -48, -21 }, Stiffness = { 62.1, 97.2 }, Ratio = { 0.51, 0.67 } },
+	Fold = { Reach = { 0.08, 0.28 }, Scale = { 0.02, 0.14 }, Yaw = { -24, 24 }, Stiffness = { 56.7, 91.8 }, Ratio = { 0.5, 0.65 } },
+	Orbit = { Reach = { 0.61, 0.94 }, Lateral = { -0.5, 0.5 }, Depth = { 0.22, 0.55 }, Yaw = { -56, 56 }, Stiffness = { 35.1, 62.1 }, Ratio = { 0.51, 0.68 } },
+	Punch = { Reach = { 0.39, 0.61 }, Depth = { -0.66, -0.39 }, Scale = { 0.4, 0.68 }, Roll = { -20.4, 20.4 }, Stiffness = { 118.8, 189 }, Ratio = { 0.41, 0.54 } },
+	Tumble = { Reach = { 0.52, 0.83 }, Rise = { 0.12, 0.42 }, Pitch = { -228, 228 }, Yaw = { -48, 48 }, Roll = { -36, 36 }, Scale = { 0.7, 0.9 }, Stiffness = { 37.8, 67.5 }, Ratio = { 0.48, 0.64 } },
+	Drift = { Reach = { 0.14, 0.3 }, Yaw = { -10.4, 10.4 }, Pitch = { -6, 6 }, Roll = { -7.2, 7.2 }, Scale = { 0.93, 1 }, Stiffness = { 24.3, 45.9 }, Ratio = { 0.55, 0.74 }, Fade = { 35, 70 } },
+	Helix = { Reach = { 0.5, 0.77 }, Rise = { -0.84, -0.42 }, Yaw = { -160, 160 }, Roll = { -22.8, 22.8 }, Stiffness = { 35.1, 62.1 }, Ratio = { 0.5, 0.65 } },
+	Blinds = { Reach = { 0.22, 0.44 }, Rise = { 0.42, 0.78 }, Pitch = { -72, -39 }, Yaw = { -12, 12 }, Stiffness = { 62.1, 99.9 }, Ratio = { 0.5, 0.65 } },
+}
+local PNames = { "Clean", "Spin", "Slide", "Flip", "Swing", "Rise", "Fold", "Orbit", "Punch", "Tumble", "Drift", "Helix", "Blinds" }
+
+local function Fbm(seed, t, rate)
+	local x = t * rate
+	return math.noise(x, seed, 0) * 0.62 + math.noise(x * 2.17, seed, 11.7) * 0.27 + math.noise(x * 4.41, seed, 23.9) * 0.11
+end
+
+local Panel = {}
+Panel.__index = Panel
+
+function Panel.new(cfg)
+	local self = setmetatable({}, Panel)
+	self.Cfg = cfg
+	self.Rng = Random.new()
+	self.Seed = self.Rng:NextNumber() * 512
+	self.Dead, self.Shown, self.Live = false, false, false
+	self.Pos, self.PosV = Vector3.zero, Vector3.zero
+	self.Rot, self.RotV = Vector3.zero, Vector3.zero
+	self.Scl, self.SclV = 1, 0
+	self.Fade, self.FadeV = 0, 0
+	self.FV = Vector3.zero
+
+	self.Part = New("Part", {
+		Name = "TRCService_Panel",
+		Anchored = true, CanCollide = false, CanQuery = true, CanTouch = false,
+		CastShadow = false, Locked = true, Transparency = 1,
+		Size = Vector3.new(cfg.Size.X, cfg.Size.Y, cfg.Thickness),
+	})
+	self.Gui = New("SurfaceGui", {
+		Name = "TRCService_Surface",
+		Face = Enum.NormalId.Back,
+		SizingMode = Enum.SurfaceGuiSizingMode.FixedSize,
+		CanvasSize = Vector2.new(cfg.Size.X * cfg.PPS, cfg.Size.Y * cfg.PPS),
+		LightInfluence = 0,
+		AlwaysOnTop = true,
+		ResetOnSpawn = false,
+		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+		Adornee = self.Part,
+	})
+	local playerGui = LocalPlayer:FindFirstChildOfClass("PlayerGui")
+	self.Gui.Parent = playerGui or self.Part
+	self.Root = New("CanvasGroup", {
+		Name = "Root",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundTransparency = 1,
+		GroupTransparency = 1,
+	}, self.Gui)
+
+	self:Reroll()
+	self:Snap()
+	return self
+end
+
+function Panel:Reroll()
+	local entry = {}
+	for k, v in pairs(PBase) do
+		entry[k] = v
+	end
+	local lib = PLib[self.Cfg.Preset] or PLib.Clean
+	for k, v in pairs(lib) do
+		if k == "Dir" then
+			continue
+		end
+		entry[k] = v
+	end
+	local r = {}
+	for k, v in pairs(entry) do
+		r[k] = v[1] + self.Rng:NextNumber() * (v[2] - v[1])
+	end
+	local angle = self.Rng:NextNumber() * math.pi * 2
+	local height = self.Rng:NextNumber(-0.55, 0.8) * self.Rng:NextNumber(0.35, 1)
+	local radius = math.sqrt(math.max(1 - height * height, 0.02))
+	r.Dir = Vector3.new(math.cos(angle) * radius, height, math.sin(angle) * radius).Unit
+	local perp = r.Dir:Cross(Vector3.yAxis)
+	r.Perp = perp.Magnitude > 0.001 and perp.Unit or Vector3.xAxis
+	if lib.Dir then
+		r.Dir, r.Perp = lib.Dir.Unit, Vector3.xAxis
+	end
+	self.Roll = r
+end
+
+function Panel:Hidden()
+	local r, reach = self.Roll, self.Cfg.Reach
+	local pos = r.Dir * (reach * r.Reach) + r.Perp * (reach * r.Lateral)
+		+ Vector3.yAxis * (reach * r.Rise) + Vector3.zAxis * (reach * r.Depth)
+	return pos, Vector3.new(r.Pitch, r.Yaw, r.Roll), r.Scale
+end
+
+function Panel:Snap()
+	local pos, rot, scl = self:Hidden()
+	self.Pos, self.Rot, self.Scl, self.Fade = pos, rot, scl, 0
+	self.PosV, self.RotV, self.SclV, self.FadeV = Vector3.zero, Vector3.zero, 0, 0
+end
+
+function Panel:Step(dt)
+	if not self.Live or self.Dead then
+		return
+	end
+	local cfg, r = self.Cfg, self.Roll
+	local t, seed = os.clock(), self.Seed
+
+	local drift = cfg.Drift
+	local dp = Vector3.new(Fbm(seed, t, 0.21) * 1.25, Fbm(seed + 37, t, 0.17) * 1.55, Fbm(seed + 71, t, 0.13) * 0.7) * drift
+	local dr = Vector3.new(Fbm(seed + 101, t, 0.15) * 10, Fbm(seed + 149, t, 0.11) * 14, Fbm(seed + 193, t, 0.19) * 18) * drift
+
+	local tp, tr, ts, tf
+	if self.Shown then
+		tp, tr, ts, tf = dp, dr, 1, 1
+	else
+		local hp, hr, hs = self:Hidden()
+		tp, tr, ts, tf = hp + dp, hr + dr, hs, 0
+	end
+
+	local k = r.Stiffness * (1 + Fbm(seed + 449, t, 0.07) * 0.22)
+	local c = 2 * r.Ratio * math.sqrt(k)
+	self.Pos, self.PosV = Integrate(self.Pos, self.PosV, tp, k, c, dt)
+	self.Rot, self.RotV = Integrate(self.Rot, self.RotV, tr, k * 0.5, 2 * r.Ratio * math.sqrt(k * 0.5), dt)
+	self.Scl, self.SclV = Integrate(self.Scl, self.SclV, ts, k * 0.62, 2 * r.Ratio * math.sqrt(k * 0.62), dt)
+	self.Fade, self.FadeV = Integrate(self.Fade, self.FadeV, tf, r.Fade, 2 * 0.78 * math.sqrt(r.Fade), dt)
+
+	local camera = workspace.CurrentCamera
+	local anchor = (camera and camera.CFrame or CFrame.identity)
+		* CFrame.new(cfg.Lateral, cfg.Vertical, -cfg.Distance)
+		* CFrame.Angles(0, math.rad(cfg.Yaw), 0)
+	local desired = anchor * CFrame.new(self.Pos)
+		* CFrame.Angles(math.rad(self.Rot.X), math.rad(self.Rot.Y), math.rad(self.Rot.Z))
+
+	if not self.World or dt <= 0 then
+		self.World = desired
+		self.FV = Vector3.zero
+	else
+		local p, v = Integrate(self.World.Position, self.FV, desired.Position, 58, 2 * 0.66 * math.sqrt(58), dt)
+		self.FV = v
+		local alpha = 1 - math.exp(-14 * dt)
+		self.World = CFrame.new(p) * self.World.Rotation:Lerp(desired.Rotation, alpha)
+	end
+
+	local vis = math.clamp(self.Fade, 0, 1)
+	local size = math.max(self.Scl, 0.005)
+	self.Part.CFrame = self.World
+	self.Part.Size = Vector3.new(cfg.Size.X * size, cfg.Size.Y * size, cfg.Thickness)
+	self.Root.GroupTransparency = 1 - vis
+
+	local ready = self.Shown and vis >= 0.92
+	if self.Ready ~= ready then
+		self.Ready = ready
+		pcall(function()
+			self.Root.Interactable = ready
+		end)
+	end
+
+	if not self.Shown and vis < 0.004 and self.FadeV > -0.05 then
+		self.Live = false
+		self.Part.Parent = nil
+	end
+end
+
+function Panel:Open(preset)
+	if preset then
+		self.Cfg.Preset = preset
+	end
+	local wasLive = self.Live
+	self:Reroll()
+	if not wasLive then
+		self.World = nil
+		self:Snap()
+	end
+	self.Shown, self.Live = true, true
+	self.Part.Parent = workspace
+	self:Step(0)
+end
+
+function Panel:Close()
+	if not self.Live then
+		return
+	end
+	self:Reroll()
+	self.Shown = false
+end
+
+function Panel:Toggle()
+	if self.Shown then
+		self:Close()
+	else
+		self:Open()
+	end
+end
+
+function Panel:Nudge(impulse, spin)
+	self.PosV += impulse
+	if spin then
+		self.RotV += spin
+	end
+end
+
+function Panel:Destroy()
+	self.Dead = true
+	if self.Gui then
+		self.Gui:Destroy()
+	end
+	if self.Part then
+		self.Part:Destroy()
+	end
+end
+
+local function ReadPing()
+	local ok, v = pcall(function()
+		return Stats.Network.ServerStatsItem["Data Ping"]:GetValue()
+	end)
+	return ok and math.floor(v) or 0
+end
+
+local function ReadMem()
+	local ok, v = pcall(function()
+		return Stats:GetTotalMemoryUsageMb()
+	end)
+	return ok and math.floor(v) or 0
+end
+
+local Connections = {}
+local AfkConn
+
+local function Icon(kind, parent, px, color, position, anchor)
+	color = color or C.text
+	local box = New("Frame", {
+		Name = "Icon_" .. kind, BackgroundTransparency = 1, Size = UDim2.fromOffset(px, px),
+		Position = position or UDim2.new(), AnchorPoint = anchor or Vector2.zero,
+	}, parent)
+	local holder = box
+	local thick = math.max(1.5, px * 0.09)
+	local tf = thick / px
+
+	local function Bar(x, y, w, h, rot, soft)
+		local f = New("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(x, y), Size = UDim2.fromScale(w, h),
+			Rotation = rot or 0, BackgroundColor3 = color, BorderSizePixel = 0,
+		}, holder)
+		if soft then
+			New("UICorner", { CornerRadius = UDim.new(soft, 0) }, f)
+		end
+		return f
+	end
+	local function Ring(x, y, d, line)
+		local f = New("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(x, y), Size = UDim2.fromScale(d, d),
+			BackgroundTransparency = 1, BorderSizePixel = 0,
+		}, holder)
+		New("UICorner", { CornerRadius = UDim.new(0.5, 0) }, f)
+		New("UIStroke", { Color = color, Thickness = line, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, f)
+		return f
+	end
+	local function Line(x1, y1, x2, y2)
+		local dx, dy = x2 - x1, y2 - y1
+		return Bar((x1 + x2) / 2, (y1 + y2) / 2, math.sqrt(dx * dx + dy * dy), tf, math.deg(math.atan2(dy, dx)), 0.5)
+	end
+
+	if kind == "logo" then
+		holder = New("Frame", { Name = "Fallback", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, box)
+		
+		Ring(0.5, 0.58, 0.70, px * 0.1)
+		
+		Line(0.20, 0.10, 0.19, 0.42)
+		Line(0.20, 0.10, 0.42, 0.24)
+		Line(0.80, 0.10, 0.81, 0.42)
+		Line(0.80, 0.10, 0.58, 0.24)
+		
+		Bar(0.37, 0.57, 0.09, 0.15, 0, 0.5)
+		Bar(0.63, 0.57, 0.09, 0.15, 0, 0.5)
+		
+		Bar(0.5, 0.67, 0.10, 0.06, 0, 0.5)
+		Line(0.5, 0.71, 0.44, 0.78)
+		Line(0.5, 0.71, 0.56, 0.78)
+		local img = New("ImageLabel", {
+			Name = "Photo", BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.fromScale(1, 1),
+			Image = "", ImageColor3 = color, ScaleType = Enum.ScaleType.Fit, Visible = false,
+		}, box)
+		RegisterLogo(img, holder)
+	elseif kind == "grid" then
+		for _, p in ipairs({ { 0.29, 0.29 }, { 0.71, 0.29 }, { 0.29, 0.71 }, { 0.71, 0.71 } }) do
+			Bar(p[1], p[2], 0.32, 0.32, 0, 0.22)
+		end
+	elseif kind == "play" then
+		local n = 9
+		for i = 0, n - 1 do
+			local mid = (i + 0.5) / n
+			local w = 0.5 * (1 - math.abs(2 * mid - 1)) + 0.04
+			Bar(0.3 + w / 2, 0.14 + mid * 0.72, w, 0.72 / n + 0.012)
+		end
+	elseif kind == "stop" then
+		Bar(0.5, 0.5, 0.44, 0.44, 0, 0.18)
+	elseif kind == "gear" then
+		Ring(0.5, 0.5, 0.42, thick * 1.2)
+		Ring(0.5, 0.5, 0.1, thick)
+		for i = 0, 7 do
+			local a = math.rad(i * 45)
+			Bar(0.5 + 0.36 * math.cos(a), 0.5 + 0.36 * math.sin(a), 0.14, 0.2, i * 45 + 90, 0.2)
+		end
+	elseif kind == "code" then
+		Bar(0.31, 0.39, 0.32, tf, -45, 0.5)
+		Bar(0.31, 0.61, 0.32, tf, 45, 0.5)
+		Bar(0.69, 0.39, 0.32, tf, 45, 0.5)
+		Bar(0.69, 0.61, 0.32, tf, -45, 0.5)
+		Bar(0.5, 0.5, tf, 0.5, 20, 0.5)
+	elseif kind == "search" then
+		Ring(0.42, 0.42, 0.4, thick * 1.2)
+		Bar(0.76, 0.76, 0.3, tf * 1.2, 45, 0.5)
+	elseif kind == "close" then
+		Bar(0.5, 0.5, 0.7, tf * 1.2, 45, 0.5)
+		Bar(0.5, 0.5, 0.7, tf * 1.2, -45, 0.5)
+	end
+	return box
+end
+
+local Panel3D = Panel.new({
+	Size = Vector2.new(8, 5),
+	PPS = 100,
+	Thickness = 0.2,
+	Distance = 7.2,
+	Lateral = 0,
+	Vertical = 0,
+	Yaw = -3,
+	Reach = 30,
+	Preset = "Clean",
+	Drift = 0.18,
+})
+
+local HostParent = (function()
+	local ok, ui = pcall(function()
+		return gethui()
+	end)
+	if ok and typeof(ui) == "Instance" then
+		return ui
+	end
+	return LocalPlayer:WaitForChild("PlayerGui")
+end)()
+
+local ChromeSeq = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(250, 251, 253)),
+	ColorSequenceKeypoint.new(0.3, Color3.fromRGB(96, 98, 106)),
+	ColorSequenceKeypoint.new(0.55, Color3.fromRGB(226, 228, 234)),
+	ColorSequenceKeypoint.new(0.8, Color3.fromRGB(80, 82, 90)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(240, 242, 246)),
+})
+
+local Launcher = New("ScreenGui", { Name = "TRCService_Launcher", ResetOnSpawn = false, DisplayOrder = 998, IgnoreGuiInset = true }, HostParent)
+local LaunchBtn = New("TextButton", {
+	Size = UDim2.fromOffset(54, 54), Position = UDim2.new(0, 14, 0.5, -27),
+	BackgroundTransparency = 1, Text = "", AutoButtonColor = false,
+}, Launcher)
+
+local Ripple = New("Frame", {
+	AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(54, 54),
+	BackgroundTransparency = 1, BorderSizePixel = 0,
+}, LaunchBtn)
+Round(Ripple, 60)
+local RippleStroke = Outline(Ripple, C.white, 2, 1)
+
+local Body = New("Frame", {
+	AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1),
+	BackgroundColor3 = C.white, BackgroundTransparency = 0.08, BorderSizePixel = 0,
+}, LaunchBtn)
+Round(Body, 27)
+New("UIGradient", {
+	Rotation = 45,
+	Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(70, 70, 78)),
+		ColorSequenceKeypoint.new(0.4, Color3.fromRGB(12, 12, 15)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(2, 2, 3)),
+	}),
+}, Body)
+local BodyStroke = Outline(Body, C.white, 1.5, 0.3)
+New("UIGradient", { Rotation = 45, Color = ChromeSeq }, BodyStroke)
+local BodyScale = New("UIScale", {}, Body)
+Icon("logo", Body, 32, C.text, UDim2.fromScale(0.5, 0.5), Vector2.new(0.5, 0.5))
+
+local Drag = { On = false, Moved = false, Start = Vector3.zero, Origin = Vector2.zero }
+local Hover = false
+
+local ScaleSpring = Spring(1, 190, 0.6, function(v)
+	BodyScale.Scale = math.max(v, 0.05)
+end, LaunchBtn)
+local LiftSpring = Spring(0, 200, 0.8, function(v)
+	BodyStroke.Thickness = 1.5 + 1.5 * v
+end, LaunchBtn)
+local WaveSpring = Spring(1, 60, 1, function(v)
+	local size = 54 + 54 * v
+	Ripple.Size = UDim2.fromOffset(size, size)
+	RippleStroke.Transparency = math.clamp(0.15 + 0.85 * v, 0.15, 1)
+end, LaunchBtn)
+
+local function RefreshLaunch()
+	ScaleSpring.Target = Drag.Moved and 1.14 or (Drag.On and 0.88 or (Hover and 1.06 or 1))
+	LiftSpring.Target = Drag.Moved and 1 or 0
+end
+
+LaunchBtn.MouseEnter:Connect(function()
+	Hover = true
+	RefreshLaunch()
+end)
+LaunchBtn.MouseLeave:Connect(function()
+	Hover = false
+	RefreshLaunch()
+end)
+LaunchBtn.InputBegan:Connect(function(input)
+	local t = input.UserInputType
+	if t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.Touch then
+		Drag.On, Drag.Moved = true, false
+		Drag.Start, Drag.Origin = input.Position, LaunchBtn.AbsolutePosition
+		RefreshLaunch()
+	end
+end)
+table.insert(Connections, UserInputService.InputChanged:Connect(function(input)
+	if not Drag.On then
+		return
+	end
+	local t = input.UserInputType
+	if t ~= Enum.UserInputType.MouseMovement and t ~= Enum.UserInputType.Touch then
+		return
+	end
+	local delta = input.Position - Drag.Start
+	if not Drag.Moved and delta.Magnitude > 8 then
+		Drag.Moved = true
+		RefreshLaunch()
+	end
+	if Drag.Moved then
+		local view = Launcher.AbsoluteSize
+		local x = math.clamp(Drag.Origin.X + delta.X, 0, math.max(view.X - 54, 0))
+		local y = math.clamp(Drag.Origin.Y + delta.Y, 0, math.max(view.Y - 54, 0))
+		LaunchBtn.Position = UDim2.fromOffset(x, y)
+	end
+end))
+table.insert(Connections, UserInputService.InputEnded:Connect(function(input)
+	local t = input.UserInputType
+	if Drag.On and (t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.Touch) then
+		local wasMoved = Drag.Moved
+		Drag.On, Drag.Moved = false, false
+		RefreshLaunch()
+		if wasMoved then
+			ScaleSpring.Vel -= 1.5
+		else
+			ScaleSpring.Vel += 2
+			Panel3D:Toggle()
+		end
+	end
+end))
+
+local Root = Panel3D.Root
+local Card = New("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = C.white }, Root)
+Round(Card, 22)
+New("UIGradient", {
+	Rotation = 35,
+	Color = ColorSequence.new(C.glassHi, C.glassLo),
+	Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.18), NumberSequenceKeypoint.new(0.55, 0.32), NumberSequenceKeypoint.new(1, 0.22),
+	}),
+}, Card)
+local CardStroke = New("UIStroke", { Color = C.white, Thickness = 2 }, Card)
+New("UIGradient", {
+	Rotation = 40,
+	Color = ChromeSeq,
+	Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.05), NumberSequenceKeypoint.new(0.4, 0.55),
+		NumberSequenceKeypoint.new(0.6, 0.55), NumberSequenceKeypoint.new(1, 0.3),
+	}),
+}, CardStroke)
+local Gloss = New("Frame", { Position = UDim2.fromOffset(4, 4), Size = UDim2.new(1, -8, 0.42, 0), BackgroundColor3 = C.white, BorderSizePixel = 0 }, Card)
+Round(Gloss, 18)
+New("UIGradient", { Rotation = 90, Transparency = NumberSequence.new(0.9, 1) }, Gloss)
+
+local Pill = New("TextLabel", {
+	AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 14), Size = UDim2.fromOffset(300, 24),
+	BackgroundColor3 = C.white, BackgroundTransparency = 0.92, Text = "TRC Service",
+	Font = Enum.Font.Code, TextSize = 12, TextColor3 = C.dim,
+}, Card)
+Round(Pill, 12)
+Outline(Pill, C.white, 1, 0.7)
+
+Icon("logo", Card, 58, C.text, UDim2.fromOffset(26, 46))
+local TitleLabel = New("TextLabel", {
+	BackgroundTransparency = 1, Position = UDim2.fromOffset(88, 46), Size = UDim2.fromOffset(380, 38),
+	Text = "TRC Service", Font = Enum.Font.GothamBlack, TextSize = 34, TextColor3 = C.text, TextXAlignment = LEFT,
+}, Card)
+New("UIGradient", { Rotation = 90, Color = ChromeSeq }, TitleLabel)
+New("TextLabel", {
+	BackgroundTransparency = 1, Position = UDim2.fromOffset(90, 84), Size = UDim2.fromOffset(380, 18),
+	Text = "Premium Version", Font = Enum.Font.GothamMedium, TextSize = 14, TextColor3 = C.accent, TextXAlignment = LEFT,
+}, Card)
+local FpsLabel = New("TextLabel", {
+	BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -28, 0, 48), Size = UDim2.fromOffset(200, 28),
+	Text = "-- FPS", Font = Enum.Font.GothamBold, TextSize = 22, TextColor3 = C.accent, TextXAlignment = RIGHT,
+}, Card)
+local SubLabel = New("TextLabel", {
+	BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -28, 0, 78), Size = UDim2.fromOffset(200, 18),
+	Text = "", Font = Enum.Font.Gotham, TextSize = 13, TextColor3 = C.dim, TextXAlignment = RIGHT,
+}, Card)
+
+local function MakeCard(x, w)
+	local card = New("Frame", { Position = UDim2.fromOffset(x, 112), Size = UDim2.fromOffset(w, 326), BackgroundColor3 = C.frost, BackgroundTransparency = 0.9 }, Card)
+	Round(card, 16)
+	Outline(card)
+	return card
+end
+
+local function MakeWell(parent, x, y, w, h)
+	local well = New("Frame", { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BackgroundColor3 = C.well, BackgroundTransparency = 0.5 }, parent)
+	Round(well, 10)
+	Outline(well)
+	local clip = New("CanvasGroup", { Position = UDim2.fromOffset(1, 1), Size = UDim2.new(1, -2, 1, -2), BackgroundTransparency = 1 }, well)
+	Round(clip, 9)
+	local scroll = New("ScrollingFrame", {
+		Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0,
+		ScrollBarThickness = 3, ScrollBarImageColor3 = C.accent, CanvasSize = UDim2.new(),
+		AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollingDirection = Enum.ScrollingDirection.Y,
+	}, clip)
+	New("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, scroll)
+	New("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 10), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) }, scroll)
+	return scroll
+end
+
+local ScriptsCard = MakeCard(22, 476)
+local ConsoleCard = MakeCard(510, 268)
+local ListScroll = MakeWell(ScriptsCard, 12, 58, 452, 256)
+local ConsoleScroll = MakeWell(ConsoleCard, 12, 12, 244, 302)
+
+local Lines, LineCount = {}, 0
+local function Log(text, color)
+	if not ConsoleScroll.Parent then
+		return
+	end
+	LineCount += 1
+	table.insert(Lines, New("TextLabel", {
+		BackgroundTransparency = 1, AutomaticSize = Enum.AutomaticSize.Y, Size = UDim2.new(1, 0, 0, 0),
+		Font = Enum.Font.Code, TextSize = 12, TextColor3 = color or C.dim, TextXAlignment = LEFT,
+		TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, LayoutOrder = LineCount,
+		Text = os.date("%H:%M:%S") .. "  " .. tostring(text),
+	}, ConsoleScroll))
+	if #Lines > 80 then
+		table.remove(Lines, 1):Destroy()
+	end
+	task.defer(function()
+		if ConsoleScroll.Parent then
+			ConsoleScroll.CanvasPosition = Vector2.new(0, ConsoleScroll.AbsoluteCanvasSize.Y)
+		end
+	end)
+end
+
+local Tag = New("Frame", { Position = UDim2.fromOffset(22, 450), Size = UDim2.fromOffset(190, 34), BackgroundColor3 = C.tag, BackgroundTransparency = 0.2 }, Card)
+Round(Tag, 17)
+Icon("logo", Tag, 22, C.bg, UDim2.fromOffset(12, 6))
+New("TextLabel", {
+	BackgroundTransparency = 1, Position = UDim2.fromOffset(42, 0), Size = UDim2.new(1, -50, 1, 0), Text = "TRC Service",
+	Font = Enum.Font.GothamBlack, TextSize = 14, TextColor3 = C.bg, TextXAlignment = LEFT,
+}, Tag)
+
+local StatusLabel = New("TextLabel", {
+	BackgroundTransparency = 1, Position = UDim2.fromOffset(226, 450), Size = UDim2.fromOffset(288, 34),
+	Text = "TRC Service", Font = Enum.Font.GothamMedium, TextSize = 14, TextColor3 = C.dim,
+	TextXAlignment = LEFT, TextTruncate = Enum.TextTruncate.AtEnd,
+}, Card)
+local FlashColor = C.accent
+local Flash = Spring(0, 4, 1, function(v)
+	StatusLabel.TextColor3 = C.dim:Lerp(FlashColor, math.clamp(v, 0, 1))
+end, StatusLabel)
+
+local function Notify(text, bad)
+	StatusLabel.Text = text
+	FlashColor = bad and C.bad or C.accent
+	Flash.Value, Flash.Vel, Flash.Target = 1, 0, 0
+end
+
+local function FooterButton(text, x, w)
+	local b = New("TextButton", {
+		AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, x, 0, 450), Size = UDim2.fromOffset(w, 34),
+		AutoButtonColor = false, Text = text, Font = Enum.Font.GothamBold, TextSize = 13, TextColor3 = C.text,
+		BackgroundColor3 = C.frost, BackgroundTransparency = 0.88,
+	}, Card)
+	Round(b, 17)
+	Outline(b)
+	Interact(b, 1.05, 0.93, 0.1, 0.22)
+	return b
+end
+local AnimBtn = FooterButton("ANIM: " .. Panel3D.Cfg.Preset, -126, 150)
+local BlurBtn = FooterButton("BLUR: ON", -22, 96)
+
+local SearchBox = New("Frame", { Position = UDim2.fromOffset(12, 12), Size = UDim2.fromOffset(452, 36), BackgroundColor3 = C.well, BackgroundTransparency = 0.5 }, ScriptsCard)
+Round(SearchBox, 10)
+Outline(SearchBox)
+Icon("search", SearchBox, 18, C.dim, UDim2.fromOffset(12, 9))
+local Search = New("TextBox", {
+	Position = UDim2.fromOffset(40, 0), Size = UDim2.new(1, -50, 1, 0), BackgroundTransparency = 1, ClearTextOnFocus = false,
+	Text = "", PlaceholderText = "TRC Service", PlaceholderColor3 = C.dim, TextColor3 = C.text,
+	Font = Enum.Font.Gotham, TextSize = 14, TextXAlignment = LEFT,
+}, SearchBox)
+
+local Entries = {}
+
+local function Refresh()
+	local q = Search.Text:lower()
+	for _, e in ipairs(Entries) do
+		e.row.Visible = q == "" or e.def.name:lower():find(q, 1, true) ~= nil
+	end
+end
+Search:GetPropertyChangedSignal("Text"):Connect(Refresh)
+
+local function RunUrl(def)
+	if not Can.compile then
+		Log("loadstring is not available in this executor", C.bad)
+		Notify("loadstring not available", true)
+		return
+	end
+	local got, src = pcall(function()
+		return game:HttpGet(def.url)
+	end)
+	if not got or type(src) ~= "string" then
+		Log(def.name .. ": download failed", C.bad)
+		Notify("download failed", true)
+		return
+	end
+	local fn, err = loadstring(src, "=" .. def.name)
+	if not fn then
+		Log(def.name .. ": " .. tostring(err), C.bad)
+		Notify("syntax error", true)
+		return
+	end
+	Log(def.name .. " loaded", C.accent)
+	local ok, e = pcall(fn)
+	if ok then
+		Notify(def.name .. " executed")
+	else
+		Log(def.name .. ": " .. tostring(e), C.bad)
+		Notify("runtime error", true)
+	end
+end
+
+local function Launch(entry, setOn)
+	local def = entry.def
+	if def.toggle then
+		local want = not entry.on
+		local ok, err = pcall(def.run, want)
+		if ok then
+			setOn(want)
+			Log(def.name .. (want and " enabled" or " disabled"), want and C.on or C.dim)
+			Notify(def.name .. ": " .. (want and "ON" or "OFF"))
+		else
+			local unlinked = tostring(err) == "not linked yet"
+			Log(def.name .. ": " .. tostring(err), unlinked and C.amber or C.bad)
+			Notify(unlinked and "not linked yet" or (def.name .. " failed"), true)
+		end
+		return
+	end
+	if def.run then
+		local ok, err = pcall(def.run)
+		if ok then
+			Log(def.name .. " done", C.on)
+			Notify(def.name .. " done")
+		else
+			Log(def.name .. ": " .. tostring(err), C.bad)
+			Notify(def.name .. " failed", true)
+		end
+	elseif def.url and def.url ~= "" then
+		Log("launching " .. def.name, C.accent)
+		task.spawn(RunUrl, def)
+	else
+		Log(def.name .. ": not linked yet", C.amber)
+		Notify("not linked yet", true)
+	end
+end
+
+local function BuildCard(def, order)
+	local row = New("Frame", { BackgroundColor3 = C.frost, BackgroundTransparency = 0.92, Size = UDim2.new(1, 0, 0, 46), LayoutOrder = order }, ListScroll)
+	Round(row, 10)
+	local stroke = Outline(row)
+
+	local tile = New("Frame", { Position = UDim2.fromOffset(7, 7), Size = UDim2.fromOffset(32, 32), BackgroundColor3 = C.well, BackgroundTransparency = 0.4 }, row)
+	Round(tile, 8)
+	Outline(tile)
+	Icon(def.tag == "UTILITY" and "gear" or "code", tile, 18, C.text, UDim2.fromScale(0.5, 0.5), Vector2.new(0.5, 0.5))
+
+	New("TextLabel", {
+		BackgroundTransparency = 1, Position = UDim2.fromOffset(50, 0), Size = UDim2.new(1, -118, 1, 0), Text = def.name,
+		Font = Enum.Font.GothamBold, TextSize = 15, TextColor3 = C.text, TextXAlignment = LEFT, TextTruncate = Enum.TextTruncate.AtEnd,
+	}, row)
+
+	local btn = New("TextButton", {
+		AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -7, 0.5, 0), Size = UDim2.fromOffset(56, 32),
+		AutoButtonColor = false, Text = "", BackgroundColor3 = C.frost, BackgroundTransparency = 0.8,
+	}, row)
+	Round(btn, 8)
+	Outline(btn, C.white, 1, 0.5)
+	local play, stop, fill, knob, state, slide
+	if def.toggle then
+		fill = New("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = C.on, BackgroundTransparency = 1, BorderSizePixel = 0 }, btn)
+		Round(fill, 8)
+		state = New("TextLabel", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 41, 0.5, 0), Size = UDim2.fromOffset(26, 14),
+			BackgroundTransparency = 1, Text = "OFF", Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = C.dim,
+		}, btn)
+		knob = New("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 15, 0.5, 0), Size = UDim2.fromOffset(22, 22),
+			BackgroundColor3 = C.dim, BorderSizePixel = 0,
+		}, btn)
+		Round(knob, 11)
+		slide = Spring(0, 220, 0.75, function(v)
+			knob.Position = UDim2.new(0, 15 + 26 * v, 0.5, 0)
+			state.Position = UDim2.new(0, 41 - 26 * v, 0.5, 0)
+			fill.BackgroundTransparency = 1 - 0.5 * math.clamp(v, 0, 1)
+		end, btn)
+	else
+		play = Icon("play", btn, 18, C.text, UDim2.fromScale(0.5, 0.5), Vector2.new(0.5, 0.5))
+		stop = Icon("stop", btn, 18, C.text, UDim2.fromScale(0.5, 0.5), Vector2.new(0.5, 0.5))
+		stop.Visible = false
+	end
+	Interact(btn, 1.06, 0.92, 0.1, 0.22)
+
+	local entry = { def = def, row = row, on = false, busy = false }
+	local function setOn(v)
+		entry.on = v
+		if def.toggle then
+			slide.Target = v and 1 or 0
+			knob.BackgroundColor3 = v and C.text or C.dim
+			state.Text = v and "ON" or "OFF"
+			state.TextColor3 = v and C.text or C.dim
+		else
+			play.Visible = not v
+			stop.Visible = v
+		end
+		stroke.Color = v and C.accent or C.white
+		stroke.Transparency = v and 0.1 or 0.78
+	end
+	btn.Activated:Connect(function()
+		if entry.busy then
+			return
+		end
+		entry.busy = true
+		Launch(entry, setOn)
+		entry.busy = false
+	end)
+	return entry
+end
+
+local function MakeLoader(def)
+	local handle
+	return function(state)
+		if state then
+			local src = def.code
+			if type(src) ~= "string" or src == "" then
+				src = nil
+				if type(def.url) == "string" and def.url ~= "" then
+					src = game:HttpGet(def.url)
+				end
+			end
+			if not src or src == "" then
+				error("not linked yet", 0)
+			end
+			if not Can.compile then
+				error("loadstring not available", 0)
+			end
+			local fn, err = loadstring(src, "=" .. def.name)
+			if not fn then
+				error(tostring(err), 0)
+			end
+			local ok, result = pcall(fn)
+			if not ok then
+				error(tostring(result), 0)
+			end
+			handle = result
+		else
+			local h = handle
+			handle = nil
+			if def.off then
+				def.off(h)
+			elseif type(h) == "table" then
+				for _, key in ipairs({ "Destroy", "Unload", "Stop", "Disable" }) do
+					if type(h[key]) == "function" then
+						pcall(h[key], h)
+						break
+					end
+				end
+			end
+		end
+	end
+end
+
+local function AddScript(def)
+	def.tag = def.tag or "CUSTOM"
+	def.name = def.name or "Script"
+	if def.toggle and not def.run then
+		def.run = MakeLoader(def)
+	end
+	local entry = BuildCard(def, #Entries + 1)
+	table.insert(Entries, entry)
+	Refresh()
+	return entry
+end
+
+local Scripts = {
+	{
+		name = "Esp All", tag = "Esp Npc,Player,Tags", toggle = true,
+		
+		url = "https://raw.githubusercontent.com/Scripterblabla/Made-By-Scripterblabla-/refs/heads/main/Esp%20scp",
+		
+		code = "",
+		
+	},
+	{
+		name = "Unlimited Ammo + Wallbang", tag = "Get Unlimited Ammo and shot player from wall", toggle = true,
+		url = "https://raw.githubusercontent.com/Scripterblabla/Made-By-Scripterblabla-/refs/heads/main/Ammo%20Scp",
+		code = "",
+	},
+	{
+		name = "invisible Wall", tag = "Modified All Ingame Part", toggle = true,
+		url = "https://raw.githubusercontent.com/Scripterblabla/Made-By-Scripterblabla-/refs/heads/main/Wall%20scp",
+		code = "",
+	},
+}
+for _, def in ipairs(Scripts) do
+	AddScript(def)
+end
+
+local Blur = New("BlurEffect", { Name = "TRCService_Blur", Size = 0, Enabled = false }, game:GetService("Lighting"))
+local BlurSpring = Spring(0, 80, 0.9, function(v)
+	Blur.Size = math.max(v, 0)
+	Blur.Enabled = v > 0.1
+end, Blur)
+
+local BlurOn = true
+BlurBtn.Activated:Connect(function()
+	BlurOn = not BlurOn
+	BlurBtn.Text = "BLUR: " .. (BlurOn and "ON" or "OFF")
+	Notify("blur " .. (BlurOn and "on" or "off"))
+end)
+
+local AnimIndex, AnimToken = 1, 0
+AnimBtn.Activated:Connect(function()
+	AnimIndex = (AnimIndex % #PNames) + 1
+	Panel3D.Cfg.Preset = PNames[AnimIndex]
+	AnimBtn.Text = "ANIM: " .. PNames[AnimIndex]
+	Notify("animation: " .. PNames[AnimIndex])
+	AnimToken += 1
+	local token = AnimToken
+	Panel3D:Close()
+	task.delay(0.9, function()
+		if AnimToken == token and not Panel3D.Dead then
+			Panel3D:Open()
+		end
+	end)
+end)
+
+local function DestroyHub()
+	if AfkConn then
+		pcall(function()
+			AfkConn:Disconnect()
+		end)
+		AfkConn = nil
+	end
+	for _, conn in ipairs(Connections) do
+		pcall(function()
+			conn:Disconnect()
+		end)
+	end
+	pcall(function()
+		RunService:UnbindFromRenderStep("TRCService")
+	end)
+	pcall(function()
+		Panel3D:Destroy()
+	end)
+	pcall(function()
+		Launcher:Destroy()
+	end)
+	pcall(function()
+		Blur:Destroy()
+	end)
+	table.clear(Springs)
+	if Env.TRCService and Env.TRCService.Id == Panel3D then
+		Env.TRCService = nil
+	end
+end
+
+table.insert(Connections, UserInputService.InputBegan:Connect(function(input, processed)
+	if processed then
+		return
+	end
+	if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == Enum.KeyCode.RightShift then
+		Panel3D:Toggle()
+	end
+end))
+
+local frames, accum, lastOpen = 0, 0, nil
+RunService:BindToRenderStep("TRCService", Enum.RenderPriority.Last.Value + 2, function(rawDt)
+	local dt = math.min(rawDt, 1 / 20)
+	BlurSpring.Target = (Panel3D.Shown and BlurOn) and 12 or 0
+	StepSprings(dt)
+	Panel3D:Step(dt)
+
+	if lastOpen ~= Panel3D.Shown then
+		lastOpen = Panel3D.Shown
+		BodyStroke.Transparency = lastOpen and 0 or 0.3
+		WaveSpring.Value, WaveSpring.Vel, WaveSpring.Target = 0, 0, 1
+	end
+
+	frames += 1
+	accum += rawDt
+	if accum >= 0.5 then
+		FpsLabel.Text = ("%d FPS"):format(math.floor(frames / accum + 0.5))
+		SubLabel.Text = ("%d ms  |  %d MB"):format(ReadPing(), ReadMem())
+		frames, accum = 0, 0
+	end
+end)
+
+Env.TRCService = { Destroy = DestroyHub, Panel = Panel3D, Id = Panel3D, Log = Log, AddScript = AddScript }
+
+task.spawn(function()
+	local asset, info = LoadLogo()
+	if asset then
+		ApplyLogo(asset)
+		Log(info, C.on)
+	else
+		Log(info, C.amber)
+	end
+end)
+
+Panel3D:Open()
+
+task.delay(0.9, function()
+	Log("TRC Service", C.accent)
+	Log("Tester Version", C.dim)
+end)
